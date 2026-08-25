@@ -1,0 +1,15 @@
+export const routes = {
+  dashboard: '/dashboard',
+  kanban: '/kanban',
+  checklists: '/checklists',
+  issueDetail: '/issues/:id',
+  projectMembers: '/members',
+  notifications: '/notifications',
+  profile: '/profile',
+  signIn: '/auth/login',
+  signUp: '/auth/register',
+  forgotPassword: '/auth/forgot-password',
+  otpVerification: '/auth/verify-otp',
+  resetPassword: '/auth/reset-password',
+  acceptInvite: '/invitations/accept',
+};
