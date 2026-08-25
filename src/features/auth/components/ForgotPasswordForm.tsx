@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Mail, KeyRound, ArrowRight, ArrowLeft, AlertCircle } from 'lucide-react';
 import { Language, ScreenType } from '../../../shared/types';
 import { authService } from '../services/authService';
@@ -21,13 +21,21 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    const normalizedEmail = email.trim();
+    if (!normalizedEmail) {
+      setErrorMsg(isVi ? 'Vui lòng nhập địa chỉ email.' : 'Please enter your email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+      setErrorMsg(isVi ? 'Địa chỉ email không hợp lệ.' : 'Please enter a valid email address.');
+      return;
+    }
 
     setLoading(true);
     setErrorMsg('');
     try {
-      await authService.forgotPassword({ email: email.trim() });
-      onSendCode(email.trim());
+      await authService.forgotPassword({ email: normalizedEmail });
+      onSendCode(normalizedEmail);
     } catch (err: any) {
       setErrorMsg(err?.response?.data?.message || (isVi ? 'Không thể gửi mã OTP. Vui lòng thử lại.' : 'Unable to send the OTP. Please try again.'));
     } finally {
@@ -37,7 +45,6 @@ export const ForgotPasswordForm: React.FC<ForgotPasswordFormProps> = ({
 
   return (
     <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-[#c3c6d6]/60 p-6 sm:p-8 space-y-6 relative overflow-hidden">
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#0052cc]" />
 
       <div className="text-center space-y-2">
         <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#e9edff] text-[#0052cc] shadow-xs mb-1">
