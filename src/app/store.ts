@@ -1,0 +1,238 @@
+﻿import {
+  Project,
+  Issue,
+  User,
+  AppNotification,
+  Checklist,
+  ProjectMember,
+  ProjectRole,
+  Tag,
+  Activity,
+} from '../shared/types';
+
+export const mockCurrentUser: User = {
+  id: 1,
+  name: 'Alex Chen',
+  email: 'alex.chen@projectflow.io',
+  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80',
+  initials: 'AC',
+  role: 'Lead Architect',
+};
+
+export const mockProjects: Project[] = [
+  {
+    id: 1,
+    numericId: 1,
+    name: 'ProjectFlow Core',
+    code: 'PROJ',
+    description: 'Core checklist and Kanban engine',
+    lead: mockCurrentUser,
+    status: 'active',
+    progress: 78,
+    updatedAt: 'Hôm nay',
+    bgColor: '#0052cc',
+  },
+  {
+    id: 2,
+    numericId: 2,
+    name: 'Task Engine 2.0',
+    code: 'TE',
+    description: 'Real-time sync engine',
+    lead: { name: 'Sarah Jenkins', email: 'sarah.j@projectflow.io' },
+    status: 'active',
+    progress: 45,
+    updatedAt: 'Hôm qua',
+    bgColor: '#003d9b',
+  },
+  {
+    id: 3,
+    numericId: 3,
+    name: 'Design System Hub',
+    code: 'DSH',
+    description: 'Tailwind v4 UI token library',
+    lead: { name: 'Alex Chen', email: 'alex.chen@projectflow.io' },
+    status: 'completed',
+    progress: 100,
+    updatedAt: '3 ngày trước',
+    bgColor: '#16a34a',
+  },
+];
+
+export const mockIssues: Issue[] = [
+  {
+    id: 'PROJ-123',
+    numericId: 123,
+    checklistId: 1,
+    title: 'Tối ưu hóa hiệu năng render Kanban Board với 1000+ tasks',
+    description: 'Cải thiện performance khi drag drop tasks trên bảng kanban.',
+    status: 'in-progress',
+    priority: 'highest',
+    type: 'task',
+    storyPoints: 8,
+    assignee: mockCurrentUser,
+    reporter: mockCurrentUser,
+    createdAt: 'Hôm nay',
+    updatedAt: 'Vừa xong',
+    project: 'ProjectFlow Core',
+  },
+  {
+    id: 'PROJ-124',
+    numericId: 124,
+    checklistId: 1,
+    title: 'Tích hợp xác thực hai yếu tố (2FA) qua Email OTP',
+    description: 'G?i m� x�c th?c 6 ch? s? khi ngu?i d�ng dang k� ho?c d?i m?t kh?u.',
+    status: 'done',
+    priority: 'high',
+    type: 'story',
+    storyPoints: 5,
+    assignee: mockCurrentUser,
+    reporter: mockCurrentUser,
+    createdAt: 'Hôm qua',
+    updatedAt: 'Hôm qua',
+    project: 'ProjectFlow Core',
+  },
+  {
+    id: 'PROJ-125',
+    numericId: 125,
+    checklistId: 1,
+    title: 'Thiết kế giao diện quản lý Checklist và Milestone',
+    description: 'Thêm màn hình quản lý checklist cho từng dự án.',
+    status: 'todo',
+    priority: 'medium',
+    type: 'task',
+    storyPoints: 3,
+    assignee: mockCurrentUser,
+    reporter: mockCurrentUser,
+    createdAt: '2 ngày trước',
+    updatedAt: '2 ngày trước',
+    project: 'ProjectFlow Core',
+  },
+  {
+    id: 'PROJ-126',
+    numericId: 126,
+    checklistId: 1,
+    title: 'Xây dựng API upload attachments lên Azure Blob Storage',
+    description: 'Hỗ trợ upload file đính kèm tối đa 20MB cho từng task.',
+    status: 'review',
+    priority: 'high',
+    type: 'task',
+    storyPoints: 5,
+    assignee: mockCurrentUser,
+    reporter: mockCurrentUser,
+    createdAt: '3 ngày trước',
+    updatedAt: 'Hôm nay',
+    project: 'ProjectFlow Core',
+  },
+];
+
+export const mockChecklists: Checklist[] = [
+  {
+    id: 1,
+    projectId: 1,
+    title: 'Sprint #4 - Auth & UI Refinement',
+    status: 'IN_PROGRESS',
+    totalTasks: 4,
+    completedTasks: 1,
+    dueDate: '2026-09-15',
+  },
+  {
+    id: 2,
+    projectId: 1,
+    title: 'Sprint #5 - API & Cloud Storage',
+    status: 'OPEN',
+    totalTasks: 3,
+    completedTasks: 0,
+    dueDate: '2026-09-30',
+  },
+];
+
+export const mockMembers: ProjectMember[] = [
+  {
+    id: 1,
+    userId: 1,
+    fullName: 'Alex Chen',
+    email: 'alex.chen@projectflow.io',
+    role: 'PROJECT_MANAGER',
+    roleId: 1,
+    joinedAt: '2026-08-01',
+  },
+  {
+    id: 2,
+    userId: 2,
+    fullName: 'Sarah Jenkins',
+    email: 'sarah.j@projectflow.io',
+    role: 'MEMBER',
+    roleId: 2,
+    joinedAt: '2026-08-05',
+  },
+  {
+    id: 3,
+    userId: 3,
+    fullName: 'Nguyễn A',
+    email: 'nguyen.a@projectflow.io',
+    role: 'MEMBER',
+    roleId: 2,
+    joinedAt: '2026-08-10',
+  },
+];
+
+export const mockProjectRoles: ProjectRole[] = [
+  { id: 1, name: 'PROJECT_MANAGER', description: 'Can manage project settings, members and tasks' },
+  { id: 2, name: 'MEMBER', description: 'Can work on project tasks and checklists' },
+];
+
+export const mockTags: Tag[] = [
+  { id: 1, name: 'Frontend', color: '#0052cc', projectId: 1 },
+  { id: 2, name: 'Backend', color: '#16a34a', projectId: 1 },
+  { id: 3, name: 'Security', color: '#ba1a1a', projectId: 1 },
+  { id: 4, name: 'UI/UX', color: '#d97706', projectId: 1 },
+  { id: 5, name: 'DevOps', color: '#7c3aed', projectId: 1 },
+];
+
+export const mockActivities: Activity[] = [
+  {
+    id: 'act-1',
+    user: mockCurrentUser,
+    action: 'd� ho�n th�nh task',
+    target: 'PROJ-124',
+    time: 'Vừa xong',
+    project: 'ProjectFlow Core',
+  },
+  {
+    id: 'act-2',
+    user: { name: 'Sarah Jenkins', email: 'sarah.j@projectflow.io' },
+    action: 'd� t?o checklist m?i',
+    target: 'Sprint #5',
+    time: '1 giờ trước',
+    project: 'ProjectFlow Core',
+  },
+  {
+    id: 'act-3',
+    user: mockCurrentUser,
+    action: 'd� m?i th�nh vi�n',
+    target: 'nguyen.a@projectflow.io',
+    time: 'Hôm qua',
+    project: 'ProjectFlow Core',
+  },
+];
+
+export const mockNotifications: AppNotification[] = [
+  {
+    id: 1,
+    title: 'Task Phân công',
+    content: 'Sarah Jenkins d� ph�n c�ng b?n v�o task PROJ-123',
+    isRead: false,
+    targetType: 'TASK',
+    targetId: 123,
+    createdAt: new Date().toISOString(),
+  },
+  {
+    id: 2,
+    title: 'Sprint Hoàn tất',
+    content: 'Sprint #3 d� ho�n th�nh v?i 42 story points d?t du?c.',
+    isRead: true,
+    targetType: 'PROJECT',
+    targetId: 1,
+    createdAt: new Date(Date.now() - 3600000).toISOString(),
+  },
+];

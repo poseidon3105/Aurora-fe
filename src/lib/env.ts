@@ -1,14 +1,13 @@
-function requireEnv(value: string | undefined, name: string) {
-  const normalizedValue = value?.trim()
-
-  if (!normalizedValue) {
-    throw new Error(`Missing required environment variable: ${name}`)
-  }
-
-  return normalizedValue
-}
-
 export const env = {
-  apiBaseUrl: requireEnv(import.meta.env.VITE_API_BASE_URL, 'VITE_API_BASE_URL').replace(/\/$/, ''),
-  googleClientId: requireEnv(import.meta.env.VITE_GOOGLE_CLIENT_ID, 'VITE_GOOGLE_CLIENT_ID'),
+  API_URL: importMetaEnv('VITE_API_URL', 'http://localhost:3000'),
+  APP_NAME: importMetaEnv('VITE_APP_NAME', 'Aurora ProjectFlow'),
+  MOCK_FALLBACK: importMetaEnv('VITE_ENABLE_MOCK_FALLBACK', 'true') === 'true',
+};
+
+function importMetaEnv(key: string, fallback: string): string {
+  try {
+    return (import.meta as any).env?.[key] || fallback;
+  } catch {
+    return fallback;
+  }
 }
